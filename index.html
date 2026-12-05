@@ -1,0 +1,1461 @@
+<html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>🌙🌈</title>
+  <link rel="icon" type="image/png" href="https://pic1.imgdb.cn/i/0359U8O2Ra8hC9A94OOD5V.png">
+  <style>
+  @import url('https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/style.css');
+	/* 极简样式：浅色背景，卡片圆角 */
+	* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+	body { margin:0; min-height:100vh; background:#FDF5E6; font-family: sans-serif; display:flex; justify-content:center; align-items:center; padding:15px; color:#5a4a7a;}
+	.phone { width:100%; max-width:400px; background:white; border-radius:30px; padding:20px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); display:flex; flex-direction:column; gap:15px; border: 2px solid #fff; position: relative; }
+	.card { background:#FFF0F5; border-radius:15px; padding:15px; text-align:center; font-weight:bold; box-shadow: inset 0 2px 5px rgba(255,255,255,0.8); border: 1px solid #FFE4E1; }
+	/* 时间卡片的外框：变成弹性盒子，上下左右居中 */
+.time { 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px; /* 👈 控制时间与问候语之间的距离 */
+  
+  /* 去掉背景和边框 */
+  background: transparent !important; 
+  border: none !important; 
+  box-shadow: none !important;
+  padding: 5px 0; 
+}
+
+/* 时间部分：再放大 */
+#clock {
+  font-size: 48px; /* 👈 时间字体放大 */
+  color: #FF69B4; 
+  font-weight: bold;
+  text-shadow: 0.5px 0 0 #FF69B4, -0.5px 0 0 #FF69B4, 0 0.5px 0 #FF69B4, 0 -0.5px 0 #FF69B4;
+  font-weight: 800; 
+  letter-spacing: 1px; 
+  font-family: 'LXGW WenKai Screen', sans-serif;
+  line-height: 1; /* 防止字体过大导致上下留白太多 */
+}
+
+/* 问候语部分：缩小且变淡 */
+.greet-text {
+  font-size: 18px; /* 👈 问候语变小 */
+  color: #87CEEB;     /* 👈 颜色稍微变浅，突出时间 */
+  font-weight: bold;
+  font-family: 'LXGW WenKai Screen', sans-serif;
+}
+	.middle { display:flex; gap:15px; }
+.left-col { flex:1; display:flex; flex-direction:column; gap:15px; }
+.right-col { flex:1.15; display:flex; flex-direction:column; gap:15px; position:relative;}
+/* 便签纸主体 */
+.memo { 
+  height: 110px; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  
+  background: #FFFDE7; 
+  color: #FF8C00;  
+  font-size: 15px; /* 稍微放大了一点点 */
+  line-height: 1.5;
+  text-align: center;
+  padding: 15px;
+  
+  /* 👇 新增：倾斜和字体 */
+  transform: rotate(-3deg); /* 整体向左倾斜 3 度 */
+  font-family: 'LXGW WenKai Screen', sans-serif;/* 用咱们之前加载的手写体 */
+  font-weight: bold; /* 手写体偏细，加粗好看些 */
+  
+  /* 下面这些原本有的保留不动 */
+  border-radius: 2px 15px 2px 2px; 
+  box-shadow: 2px 3px 10px rgba(0, 0, 0, 0.1); 
+  border: none;
+  position: relative; 
+  background-image: repeating-linear-gradient(transparent, transparent 22px, #F0E68C 23px);
+  background-position: 0 5px;
+}
+
+/* 👇 用伪元素画一个半透明的胶带 */
+.memo::before {
+  content: '';
+  position: absolute;
+  top: -12px; /* 往上挪一点，不然会被便签纸盖住 */
+  left: 50%;
+  transform: translateX(-50%) rotate(2deg); /* 稍微往右歪一点点，配合便签的倾斜 */
+  width: 70px;  /* 稍微加宽一点 */
+  height: 24px; /* 稍微加高一点 */
+  background: rgba(255, 182, 193, 0.4); /* 透明度调到 0.7，粉色更明显 */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15); /* 阴影加深，更有立体感 */
+  z-index: 999; /* 保证它永远在最上层 */
+}
+
+/* 👇 新增：便签左上角的小兔子 */
+.memo::after {
+  content: '🐰';
+  position: absolute;
+  top: -15px;   /* 伸到便签外面一点 */
+  left: -10px;  /* 靠左边一点 */
+  font-size: 28px; /* 兔子的大小 */
+  transform: rotate(-20deg); /* 向左歪斜 20 度 */
+  z-index: 999; /* 保证它在最上层 */
+  text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.15); /* 阴影 */
+}
+/* 👇 新增：右下角的蝴蝶结 */
+.memo-bow {
+  position: absolute;
+  bottom: 1px;   /* 偏下一点点 */
+  right: -5px;    /* 偏右一点点 */
+  font-size: 23px; /* 蝴蝶结的大小 */
+  transform: rotate(15deg); /* 向右歪斜 15 度 */
+  z-index: 999; /* 保证在最上面 */
+  text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.1); /* 阴影立体感 */
+}
+
+	.music { flex:1; display:flex; align-items:center; justify-content:center; background:#F0FFF0; color:#3CB371; border-radius:15px;}
+	/* 气泡本体 */
+.bubble { 
+  background: white; 
+  border: 2px solid #FFB6C1; 
+  border-radius: 20px; 
+  padding: 15px; 
+  font-size: 14px; 
+  color: #333; 
+  text-align: left; 
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
+  position: relative; 
+}
+
+/* 👇 1. 底层的粉色边框三角 */
+.bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -12px; /* 伸出去多一点 */
+  right: 48px;   /* 位置偏右 */
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 12px solid #FFB6C1; /* 粉色 */
+}
+
+/* 👇 2. 顶层的白色实心三角（盖在粉色上面） */
+.bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -9px; /* 比粉色稍微靠里一点，形成边框感 */
+  right: 50px;  
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 10px solid white; /* 白色 */
+}
+.oc-area { height:200px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:0px; position:relative; }
+.oc-img { max-height:170px; max-width:100%; object-fit:contain; cursor:pointer; transition:transform 0.2s; margin:0 auto; }
+	.oc-img:active { transform:scale(0.95); }
+	/* ====== 新增：食物栏样式 ====== */
+.food-bar {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  position: relative;
+  top: -10px;
+}
+.food-btn {
+  font-size: 28px;
+  width: 48px;
+  height: 48px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: transform 0.1s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.food-btn:active {
+  transform: scale(1.15);
+}
+.dragging-food {
+  position: fixed;
+  font-size: 35px; /* 拖拽时变大一点 */
+  pointer-events: none; 
+  z-index: 9999;
+  transform: translate(-50%, -50%); 
+}
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+.oc-shake { animation: shake 0.4s; }
+/* OC 蹦跳的动画 */
+@keyframes jump {
+  0%   { transform: translateY(0); }
+  40%  { transform: translateY(-25px); }
+  100% { transform: translateY(0); }
+}
+.jump, .oc-jump { animation: jump 0.4s ease; }
+	/* 日历样式 */
+	.day { padding: 8px 0; border-radius: 50%; cursor: pointer; }
+	.today { background: #FF69B4; color: white; font-weight: bold; }
+	.has-event::after { content: '•'; display: block; color: #FF1493; font-size: 16px; line-height: 6px; }
+	.card-today {
+  background: #FF69B4;
+  color: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: block; /* 👈 改成 block */
+  margin: 0 auto; /* 👈 加这个让它居中 */
+  text-align: center;
+  line-height: 28px; /* 👈 用 line-height 居中数字 */
+  font-weight: bold;
+}
+	/* 👇 新增：生日蛋糕浮动动画 */
+@keyframes cakeFloat {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-15px) scale(1.05); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes fadeInOut {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* ===== 黑胶唱片机（竖长版） ===== */
+.music {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #FFF8E7, #FFE8D6) !important;
+  border-radius: 15px;
+  border: 1px solid #FFE4E1;
+  min-height: 130px;
+  overflow: hidden;
+  position: relative;
+}
+
+.turntable {
+  position: relative;
+  width: 86px;
+  height: 120px;
+  background: #F5E6D3;
+  border-radius: 10px;
+  box-shadow: inset 0 2px 4px rgba(255,255,255,0.8), 0 4px 10px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 20px;
+}
+
+.platter {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.vinyl {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background:
+	repeating-radial-gradient(circle at center,
+	  #1a1a1a 0px, #1a1a1a 2px,
+	  #2a2a2a 2px, #2a2a2a 4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: spinVinyl 6s linear infinite;
+}
+
+@keyframes spinVinyl {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 👇 新增：暂停时唱片停止转动 */
+.vinyl.paused {
+  animation-play-state: paused;
+}
+
+
+.vinyl-label {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #C7ECFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+/* 唱臂：放在唱片右上角，斜着搭下来 */
+.tonearm {
+  position: absolute;
+  right: 4px;
+  top: 10px;
+  width: 38px;
+  height: 60px;
+  pointer-events: none;
+}
+
+.tonearm-base {
+  width: 14px;
+  height: 14px;
+  background: #C0C0C0;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.tonearm-arm {
+  position: absolute;
+  top: 7px;
+  right: 6px;
+  width: 3.5px;
+  height: 44px;
+  background: linear-gradient(180deg, #D0D0D0, #999);
+  border-radius: 2px;
+  transform-origin: top center;
+  transform: rotate(-18deg);
+  transition: transform 0.4s ease;   /* 👈 唱臂动画 */
+}
+
+/* 👇 新增：播放时唱臂搭在唱片上（默认抬起） */
+.turntable.playing .tonearm-arm {
+  transform: rotate(8deg);
+}
+
+.tonearm-head {
+  display: none;
+}
+
+/* 👇 新增：右下角暂停/播放按钮 */
+.play-pause-btn {
+  position: absolute;
+  right: 3px;
+  bottom: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #FFB6C1;
+  color: white;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  z-index: 100;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: auto;   /* 👈确保可点击 */
+}
+.play-pause-btn:active {
+  transform: scale(0.9);
+}
+/* 👇 新增：播放时冒出的音符 */
+.music-note {
+  position: absolute;
+  pointer-events: none;
+  font-size: 18px;
+  z-index: 20;
+  animation: noteFloat 2s ease-out forwards;
+}
+
+@keyframes noteFloat {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-60px) rotate(20deg); opacity: 0; }
+}
+
+/* 👇 新增：点唱片机弹出的选择菜单 */
+.music-menu {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  border: 1px solid #FFB6C1;
+  border-radius: 12px;
+  padding: 8px 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 200;
+  display: none;
+  min-width: 110px;
+}
+.music-menu.show {
+  display: block;
+}
+.music-menu div {
+  padding: 8px 14px;
+  font-size: 13px;
+  color: #FF69B4;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.music-menu div:hover {
+  background: #FFF0F5;
+}
+
+  </style>
+ </head>
+ <body>
+  <div class="phone">
+ <!-- 👇 新增：右上角的设置星星🌟 -->
+ <div style="position:absolute; top:12px; right:16px; font-size:24px; cursor:pointer; z-index:10;" onclick="openApiSettings()">🌟</div>
+
+ <!-- 👇 新增：API 设置弹窗（默认隐藏） -->
+ <div id="apiPopup" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:999; justify-content:center; align-items:center;">
+   <div style="background:white; width:90%; max-width:350px; border-radius:20px; padding:20px;">
+	 <h3 style="color:#FF69B4; margin-top:0; text-align:center;">⚙️ 设置 AI 接口</h3>
+	 
+	 <div style="font-size:13px; color:#666; margin-bottom:5px;">接口地址 (URL)</div>
+	 <input type="text" id="apiUrl" placeholder="https://api.siliconflow.cn/v1/chat/completions" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:8px; margin-bottom:10px; box-sizing:border-box; outline:none;">
+	 
+	 <div style="font-size:13px; color:#666; margin-bottom:5px;">密钥 (API Key)</div>
+	 <input type="password" id="apiKey" placeholder="sk-..." style="width:100%; padding:8px; border:1px solid #ddd; border-radius:8px; margin-bottom:10px; box-sizing:border-box; outline:none;">
+	 
+	 <div style="font-size:13px; color:#666; margin-bottom:5px;">模型名称 (Model)</div>
+	 <input type="text" id="apiModel" placeholder="THUDM/GLM-4-9B-0414" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:8px; margin-bottom:15px; box-sizing:border-box; outline:none;">
+	 
+	 <!-- 👇 新增：测试连接按钮和结果提示 -->
+<button onclick="testApiConnection()" style="width:100%; padding:10px; background:#87CEEB; color:white; border:none; border-radius:10px; font-weight:bold; margin-bottom:10px;">🔍 测试连接</button>
+<div id="testResult" style="font-size:12px; color:#666; text-align:center; margin-bottom:10px; word-break:break-all;"></div>
+
+<button onclick="saveApiSettings()" style="width:100%; padding:10px; background:#FF69B4; color:white; border:none; border-radius:10px; font-weight:bold; margin-bottom:10px;">保存</button>
+	 <button onclick="closeApiSettings()" style="width:100%; padding:10px; background:#eee; color:#666; border:none; border-radius:10px; font-weight:bold;">取消</button>
+   </div>
+ </div>
+
+ <!-- 👇 OC 设置弹窗（优化兼容版） -->
+ <div id="ocPopup" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:999; justify-content:center; align-items:center;">
+   <div style="background:white; width:90%; max-width:350px; border-radius:20px; padding:20px;">
+	 <h3 style="color:#FF69B4; margin-top:0; text-align:center;">✨ 你心中的月月🌙！</h3>
+	 
+	 <!-- 👇 替换了这里：隐藏原生 input，用好看的按钮去触发 -->
+	 <div style="font-size:13px; color:#666; margin-bottom:5px;">常态表情图 (上传)</div>
+	 <div style="display:flex; align-items:center; margin-bottom:10px; gap:10px;">
+	   <button type="button" onclick="document.getElementById('uploadNormal').click()" style="padding:6px 12px; background:#FFB6C1; color:white; border:none; border-radius:8px; font-size:12px; cursor:pointer;">选择图片</button>
+	   <span id="fileNameNormal" style="font-size:12px; color:#999;">未选择</span>
+	 </div>
+	 <!-- 把它藏起来，但是保留功能 -->
+	 <input type="file" id="uploadNormal" accept="image/*" style="display:none;" onchange="document.getElementById('fileNameNormal').innerText = this.files[0] ? '已选择图片' : '未选择';">
+	 
+	 <div style="font-size:13px; color:#666; margin-bottom:5px;">开心表情图 (上传)</div>
+	 <div style="display:flex; align-items:center; margin-bottom:10px; gap:10px;">
+	   <button type="button" onclick="document.getElementById('uploadSmile').click()" style="padding:6px 12px; background:#FFB6C1; color:white; border:none; border-radius:8px; font-size:12px; cursor:pointer;">选择图片</button>
+	   <span id="fileNameSmile" style="font-size:12px; color:#999;">未选择</span>
+	 </div>
+	 <input type="file" id="uploadSmile" accept="image/*" style="display:none;" onchange="document.getElementById('fileNameSmile').innerText = this.files[0] ? '已选择图片' : '未选择';">
+	 
+	 <div style="font-size:13px; color:#666; margin-bottom:5px;">人设 (便签和日程话题将按此人设说话🖊️)</div>
+	 <div style="position: relative; width: 100%; margin-bottom: 15px;">
+  <textarea id="ocPersona" placeholder="在这里输入他的性格、喜好等（例：说话温柔热情的医生……）" style="width:100%; height:100px; padding:8px; border:1px solid #ddd; border-radius:8px; margin-bottom:15px; box-sizing:border-box; outline:none; resize:vertical; overflow-y:auto; font-family:inherit;"></textarea>
+  
+  <!-- 👇 拖拽角的图钉 📌 -->
+<span style="position: absolute; bottom: 8px; right: -4px; font-size: 14px; pointer-events: none; opacity: 1; transform: rotate(3deg);">📌</span>
+</div>
+	 
+	 <button onclick="saveOcSettings()" style="width:100%; padding:10px; background:#FF69B4; color:white; border:none; border-radius:10px; font-weight:bold; margin-bottom:10px;">保存设定</button>
+	 <button onclick="document.getElementById('ocPopup').style.display='none'" style="width:100%; padding:10px; background:#eee; color:#666; border:none; border-radius:10px; font-weight:bold;">取消</button>
+   </div>
+ </div>
+
+ <div class="card time">
+  <span id="clock">2:22</span>
+  <span id="greeting" class="greet-text">🌕夜深了</span>
+</div>
+   
+   <!-- 迷你日历卡片 -->
+   <div class="card calendar" onclick="openCalendar()" style="cursor:pointer; padding:10px 15px;">
+	 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+	   <span style="font-size:14px;" id="cardMonth">10月</span>
+	   <span style="font-size:12px; color:#999;">➔</span>
+	 </div>
+	 <div id="cardWeek" style="display:flex; justify-content:space-between; font-size:12px; color:#999; margin-bottom:5px;"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+	 <div id="cardDays" style="display:flex; justify-content:space-between; align-items:center;"><span style="color:#aaa;">25</span><span class="card-today">26</span><span style="color:#aaa;">27</span><span style="color:#aaa;">28</span><span style="color:#aaa;">29</span><span style="color:#aaa;">30</span><span style="color:#aaa;">31</span></div>
+   </div>
+   
+   <div class="middle">
+	<div class="left-col">
+	 <div class="card memo" id="memoCard" onclick="generateMemo()" style="cursor:pointer; font-size:14px; padding:10px; display:flex; flex-direction:column; justify-content:center; align-items:center;">
+	 <span class="memo-bow">🎀</span>
+  <span id="memoText">点击获取<br>今日便签 ✨</span>
+</div>
+	 <div class="card music" id="musicPlayer">
+  <div class="turntable" id="turntable">
+	<div class="platter">
+	  <div class="vinyl" id="vinyl">
+		<div class="vinyl-label">🌙</div>
+	  </div>
+	</div>
+	<div class="tonearm">
+	  <div class="tonearm-base"></div>
+	  <div class="tonearm-arm"></div>
+	  <div class="tonearm-head"></div>
+	</div>
+	<!-- 👇 新增：暂停/播放按钮 -->
+	<div class="play-pause-btn" id="playPauseBtn">▶</div>
+  </div>
+  
+  <!-- 👇 新增：点唱片机弹出的小菜单 -->
+<div class="music-menu" id="musicMenu">
+  <div onclick="pickMusic(event)">🎵 选择音乐</div>
+  <div onclick="clearMusic(event)">🗑️ 清除音乐</div>
+</div>
+  
+  <!-- 👇 新增：隐藏的音频元素 + 选歌输入框 -->
+  <input type="file" id="audioFileInput" accept="audio/*" style="display:none;" onchange="loadLocalAudio(event)">
+  <audio id="bgmAudio" loop></audio>
+</div>
+	</div>
+	<div class="right-col">
+	 <div class="bubble" id="bubble">今天过得怎么样^ ^？</div>
+	<div class="oc-area" id="oc-area">
+   <img src="https://pic1.imgdb.cn/i/034m5jcgjEbjSIjNbSxX7b.png" data-original="https://pic1.imgdb.cn/i/034m5jcgjEbjSIjNbSxX7b.png" data-smile="https://pic1.imgdb.cn/i/034m6GIN7pda7jRWPGXRzj.png" class="oc-img" id="oc" alt="OC">
+
+<!-- 食物栏（保持不动，但去掉了原来的 onclick，改成了拖拽） -->
+<div class="food-bar">
+  <span class="food-btn" data-food="🍧">🍧</span>
+  <span class="food-btn" data-food="🧁">🧁</span>
+  <span class="food-btn" data-food="🍪">🍪</span>
+</div>
+  </div>
+	</div>
+   </div>
+  </div>
+
+ <!-- 大日历弹窗 (带左右箭头和日程编辑) -->
+<div id="calendarPopup" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:999; justify-content:center; align-items:center;">
+ <div style="background:white; width:90%; max-width:350px; border-radius:20px; padding:20px;">
+  
+  <!-- 头部箭头 -->
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+	<button onclick="changeMonth(-1)" style="border:none; background:none; font-size:20px; color:#FF69B4; cursor:pointer;">◀</button>
+	<h3 style="color:#FF69B4; margin:0;" id="calMonth">加载中...</h3>
+	<button onclick="changeMonth(1)" style="border:none; background:none; font-size:20px; color:#FF69B4; cursor:pointer;">▶</button>
+  </div>
+
+  <!-- 日历网格 -->
+  <div id="calGrid" style="display:grid; grid-template-columns:repeat(7, 1fr); gap:5px; text-align:center; font-size:14px; margin-bottom:10px;"></div>
+  
+  <!-- 新增：日程交互区域 -->
+  <div id="scheduleArea" style="display:none; background:#FFF0F5; padding:12px; border-radius:10px; margin-bottom:15px; border:1px solid #FFB6C1;">
+	<div id="scheduleDate" style="font-size:13px; color:#FF69B4; font-weight:bold; margin-bottom:8px;"></div>
+	<div id="scheduleText" style="font-size:14px; color:#333; margin-bottom:10px; word-break:break-all;"></div>
+	
+	<!-- 输入框部分 (默认隐藏) -->
+	<div id="scheduleInputBox" style="display:none; margin-bottom:10px;">
+	  <input type="text" id="scheduleInput" placeholder="这天要做点什么呢？" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:8px; margin-bottom:8px; box-sizing:border-box; outline:none;">
+	  <button onclick="saveSchedule()" style="width:100%; padding:8px; background:#FF69B4; color:white; border:none; border-radius:8px; font-weight:bold;">保存日程</button>
+	</div>
+	
+	<!-- 操作按钮 (有日程时显示) -->
+	<div id="scheduleAction" style="display:none;">
+	  <button onclick="editSchedule()" style="width:48%; padding:8px; background:#FFB6C1; color:white; border:none; border-radius:8px; font-weight:bold; margin-right:2%;">修改</button>
+	  <button onclick="deleteSchedule()" style="width:48%; padding:8px; background:#FFC0CB; color:white; border:none; border-radius:8px; font-weight:bold;">删除</button>
+	</div>
+  </div>
+
+  <button onclick="closeCalendar()" style="width:100%; padding:10px; border:none; background:#FFB6C1; color:white; border-radius:10px; font-weight:bold;">关闭</button>
+ </div>
+</div>
+
+<div id="birthdayPopup" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(255, 240, 245, 0.95); z-index:9999; flex-direction:column; justify-content:center; align-items:center; overflow:hidden;">
+  <div id="confetti-container" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; overflow:hidden;"></div>
+  <div style="font-size: 100px; animation: cakeFloat 2s ease-in-out infinite; z-index: 10001; text-shadow: 0 10px 20px rgba(0,0,0,0.1);">🎂</div>
+<h2 style="color: #FF69B4; text-align:center; padding:0 20px;">
+	生日快乐！✨<br><span style="font-size: 16px; color: #FF8C00;">今天也要超级无敌开心哦！</span>
+  </h2>
+  
+  <!-- 👇 换成一个淡出的提示文字 -->
+  <p style="margin-top: 40px; font-size: 13px; color: #FF3A6A; animation: fadeInOut 3s infinite; z-index: 10001;"> 每一岁都值得被温柔对待</p>
+</div>
+
+  <script>
+// ===== 音乐播放功能 =====
+const bgmAudio = document.getElementById('bgmAudio');
+const vinylEl = document.getElementById('vinyl');
+const turntableEl = document.getElementById('turntable');
+const playPauseBtn = document.getElementById('playPauseBtn');
+const musicMenu = document.getElementById('musicMenu');
+let hasGreetedForSong = false;
+
+// 点右下角按钮 = 播放/暂停（没音乐也能控制唱片转/停）
+playPauseBtn.addEventListener('click', function(e) {
+  e.stopPropagation();
+  if (bgmAudio.src) {
+	// 有音乐：跟着音乐走
+	if (bgmAudio.paused) {
+	  bgmAudio.play().then(() => setPlayingUI(true)).catch(() => setPlayingUI(false));
+	} else {
+	  bgmAudio.pause();
+	  setPlayingUI(false);
+	}
+  } else {
+	// 没音乐：只切换唱片视觉状态
+	const isPlaying = turntableEl.classList.contains('playing');
+	setPlayingUI(!isPlaying);
+  }
+});
+
+// 点页面任意位置，关掉菜单（但点菜单本身不关）
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('#musicMenu') && !e.target.closest('#turntable')) {
+	musicMenu.classList.remove('show');
+  }
+});
+
+// 点唱片机 = 弹出小菜单
+turntableEl.addEventListener('click', function(e) {
+  if (e.target.closest('#playPauseBtn')) return;
+  musicMenu.classList.toggle('show');
+});
+
+// 菜单：选择音乐
+function pickMusic(e) {
+  e.stopPropagation();
+  musicMenu.classList.remove('show');
+  document.getElementById('audioFileInput').click();
+}
+
+// 菜单：清除音乐
+function clearMusic(e) {
+  e.stopPropagation();
+  musicMenu.classList.remove('show');
+  bgmAudio.pause();
+  bgmAudio.removeAttribute('src');
+  bgmAudio.load(); // 重置音频元素
+  hasGreetedForSong = false;
+  // 状态保持不变，不调 setPlayingUI
+}
+
+// 选好本地歌后
+function loadLocalAudio(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  bgmAudio.src = url;
+  hasGreetedForSong = false;
+  bgmAudio.play().then(() => setPlayingUI(true)).catch(() => setPlayingUI(false));
+}
+
+// 👇 新增：播放时定期冒音符
+let noteInterval = null;
+const noteEmojis = ['🎵', '🎶', '♪', '♫'];
+
+// 更新界面状态
+function setPlayingUI(isPlaying) {
+  if (isPlaying) {
+	turntableEl.classList.add('playing');
+	vinylEl.classList.remove('paused');
+	playPauseBtn.innerText = '❚❚';
+	startNotes();
+  } else {
+	turntableEl.classList.remove('playing');
+	vinylEl.classList.add('paused');
+	playPauseBtn.innerText = '▶';
+	stopNotes();
+  }
+}
+
+// 进页面：唱片自动转、唱臂搭上
+setPlayingUI(true);
+
+function startNotes() {
+  if (noteInterval) return;
+  noteInterval = setInterval(() => {
+	const note = document.createElement('div');
+	note.className = 'music-note';
+	note.innerText = noteEmojis[Math.floor(Math.random() * noteEmojis.length)];
+	const playerRect = document.getElementById('musicPlayer').getBoundingClientRect();
+	note.style.position = 'fixed';
+	note.style.left = (playerRect.left + 20 + Math.random() * 40) + 'px';
+	note.style.top = (playerRect.top + 30 + Math.random() * 20) + 'px';
+	note.style.color = ['#FFB6C1', '#87CEEB', '#FFD700'][Math.floor(Math.random() * 3)];
+	document.body.appendChild(note);
+	setTimeout(() => note.remove(), 2000);
+  }, 500);
+}
+
+function stopNotes() {
+  clearInterval(noteInterval);
+  noteInterval = null;
+}
+
+// 播放开始 → OC 说固定台词（每首歌只说一次）
+bgmAudio.addEventListener('play', function() {
+  if (!hasGreetedForSong) {
+	document.getElementById('bubble').innerText = "我陪你一起听～！🎵";
+	hasGreetedForSong = true;
+  }
+});
+
+// 播完了，界面复位
+bgmAudio.addEventListener('ended', function() {
+  setPlayingUI(false);
+});
+
+// 点击 OC 互动
+let oc = document.getElementById('oc');
+let bubble = document.getElementById('bubble');
+oc.onclick = () => { bubble.innerText = "今天也要开心哦！(๑•̀ㅂ•́)و✧"; };
+
+	// 实时时间
+	function updateTime() {
+	  let now = new Date();
+	  let h = now.getHours();
+	  let m = now.getMinutes();
+	  m = m < 10 ? '0' + m : m; 
+	  
+	  let greet = "你好呀";
+	  if (h < 6) greet = "🌕夜深了";
+	  else if (h < 12) greet = "🌤️早上好";
+	  else if (h < 18) greet = "☀️下午好";
+	  else greet = "🌙晚上好";
+
+	  document.getElementById('clock').innerText = h + ":" + m;
+document.getElementById('greeting').innerText = greet;
+	}
+	updateTime(); 
+	setInterval(updateTime, 1000); 
+
+// ===== 日历功能 =====
+// 从本地读取日程，如果没有就用这个默认的
+let events = JSON.parse(localStorage.getItem('oc_events')) || {
+  '2026-12-06': '生日！🎂'
+};
+
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+let currentSelectDate = ''; // 记录当前点选的是哪一天
+
+function openCalendar() {
+  document.getElementById('calendarPopup').style.display = 'flex';
+  document.getElementById('scheduleArea').style.display = 'none'; 
+  
+  // 👇 新增：每次打开弹窗，都强制把年月重置为当前真实的年月
+  const now = new Date();
+  calYear = now.getFullYear();
+  calMonth = now.getMonth();
+  
+  renderCalendar();
+}
+function closeCalendar() {
+  document.getElementById('calendarPopup').style.display = 'none';
+}
+
+function renderCalendar() {
+  const year = calYear;
+  const month = calMonth;
+  
+  const todayDate = new Date();
+  const isCurrentMonth = (todayDate.getFullYear() === year && todayDate.getMonth() === month);
+  const today = todayDate.getDate();
+  
+  document.getElementById('calMonth').innerText = year + "年" + (month + 1) + "月";
+
+  const firstDay = new Date(year, month, 1).getDay(); // 获取1号是星期几（0是周日，1是周一...）
+  const daysInMonth = new Date(year, month + 1, 0).getDate(); 
+  
+  let html = '';
+  const weeks = ['日','一','二','三','四','五','六'];
+  // 渲染星期表头
+  weeks.forEach(w => html += `<div style="color:#999; font-size:12px; padding:8px 0; text-align:center;">${w}</div>`);
+
+  // 👇 重点：补空格。firstDay 是几，就补几个空 div
+  for (let i = 0; i < firstDay; i++) {
+	html += `<div></div>`;
+  }
+
+  // 渲染日期
+  for (let i = 1; i <= daysInMonth; i++) {
+	let dateStr = year + '-' + String(month + 1).padStart(2, '0') + '-' + String(i).padStart(2, '0');
+	
+	let classes = 'day';
+	if (i === today && isCurrentMonth) classes += ' today';
+	if (events[dateStr]) classes += ' has-event';
+
+	html += `<div class="${classes}" style="text-align:center;" onclick="selectDate('${dateStr}')">${i}</div>`;
+  }
+
+  document.getElementById('calGrid').innerHTML = html;
+}
+// 点击某一天
+function selectDate(dateStr) {
+  currentSelectDate = dateStr;
+  const area = document.getElementById('scheduleArea');
+  const dateTitle = document.getElementById('scheduleDate');
+  const textDisplay = document.getElementById('scheduleText');
+  const inputBox = document.getElementById('scheduleInputBox');
+  const actionBox = document.getElementById('scheduleAction');
+  const inputField = document.getElementById('scheduleInput');
+
+  area.style.display = 'block';
+  dateTitle.innerText = "📅 " + dateStr;
+  
+  if (events[dateStr]) {
+	// 已经有日程：显示内容，隐藏输入框，显示修改/删除按钮
+	textDisplay.innerText = events[dateStr];
+	textDisplay.style.display = 'block';
+	inputBox.style.display = 'none';
+	actionBox.style.display = 'block';
+  } else {
+	// 没有日程：隐藏内容，直接显示输入框，隐藏修改/删除按钮
+	textDisplay.style.display = 'none';
+	inputBox.style.display = 'block';
+	actionBox.style.display = 'none';
+	inputField.value = ''; // 清空输入框
+  }
+}
+
+// 保存日程
+function saveSchedule() {
+  const val = document.getElementById('scheduleInput').value.trim();
+  if (val !== '') {
+	events[currentSelectDate] = val;
+	localStorage.setItem('oc_events', JSON.stringify(events)); // 存入浏览器本地
+	renderCalendar(); // 重新渲染，让那天出现小圆点
+	selectDate(currentSelectDate); // 刷新面板状态
+  }
+}
+
+// 修改日程
+function editSchedule() {
+  const inputBox = document.getElementById('scheduleInputBox');
+  const actionBox = document.getElementById('scheduleAction');
+  const inputField = document.getElementById('scheduleInput');
+  
+  inputField.value = events[currentSelectDate];
+  inputBox.style.display = 'block';
+  actionBox.style.display = 'none';
+}
+
+// 删除日程
+function deleteSchedule() {
+  if (confirm("确定要删除这天的日程吗？")) {
+	delete events[currentSelectDate];
+	localStorage.setItem('oc_events', JSON.stringify(events));
+	renderCalendar();
+	selectDate(currentSelectDate); // 刷新面板状态，变成输入框
+  }
+}
+
+	function checkEvent(dateStr, eventText) {
+	  if (eventText) {
+		document.getElementById('bubble').innerText = `【${dateStr}】\n${eventText}`;
+		closeCalendar();
+	  }
+	}
+
+	// ===== 生成主页卡片上的迷你日历 =====
+	function renderCardCalendar() {
+  const now = new Date();
+  const currentMonth = now.getMonth() + 1;
+  const currentDate = now.getDate();
+  
+  document.getElementById('cardMonth').innerText = currentMonth + "月";
+
+  const weekNames = ['日','一','二','三','四','五','六'];
+  let weekHtml = '';
+  weekNames.forEach(w => weekHtml += `<span style="text-align:center; flex:1;">${w}</span>`);
+  document.getElementById('cardWeek').innerHTML = weekHtml;
+
+  // 算出本周的第一天（周日）是几号，用来渲染前后补齐的空位
+  const todayOfWeek = now.getDay(); // 今天是周几
+  const firstDayOfWeek = new Date(now.getFullYear(), now.getMonth(), currentDate - todayOfWeek);
+  const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+
+  let daysHtml = '';
+  for (let i = 0; i < 7; i++) {
+	let dateObj = new Date(firstDayOfWeek.getFullYear(), firstDayOfWeek.getMonth(), firstDayOfWeek.getDate() + i);
+	
+	// 如果不是本月，或者不在本月范围内，显示空
+	if (dateObj.getMonth() !== now.getMonth()) {
+	  daysHtml += `<span style="flex:1;"></span>`;
+	} else {
+	  let dayNumber = dateObj.getDate();
+	  if (dayNumber === currentDate) {
+		daysHtml += `<span class="card-today" style="flex:1; margin:0 auto;">${dayNumber}</span>`;
+	  } else {
+		daysHtml += `<span style="color:#aaa; flex:1; text-align:center;">${dayNumber}</span>`;
+	  }
+	}
+  }
+  document.getElementById('cardDays').innerHTML = daysHtml;
+}
+
+	renderCardCalendar();
+// ===== 拖拽喂食功能 =====
+// 👇 修复：用 Number() 确保读出来的是数字，而不是字符串；如果数据坏掉，直接重置为 0
+let feedCount = Number(localStorage.getItem('oc_feed_count')) || 0; 
+if (feedCount < 0 || feedCount > 3) {
+	feedCount = 0; // 防止之前存了大于3的bug数据导致直接卡死
+	localStorage.setItem('oc_feed_count', 0);
+}
+
+let smileTimer = null;
+let resetFeedTimer = null; 
+let isFull = false; 
+
+// 监听所有食物按钮
+document.querySelectorAll('.food-btn').forEach(btn => {
+  btn.addEventListener('mousedown', startDrag);
+  btn.addEventListener('touchstart', startDrag, {passive: false});
+});
+
+function startDrag(e) {
+  e.preventDefault(); 
+  
+  const foodEmoji = e.target.getAttribute('data-food');
+  
+  let dragEl = document.createElement('div');
+  dragEl.className = 'dragging-food';
+  dragEl.innerText = foodEmoji;
+  document.body.appendChild(dragEl);
+  
+  let clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+  let clientY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
+  
+  dragEl.style.left = clientX + 'px';
+  dragEl.style.top = clientY + 'px';
+
+  function onMove(e) {
+	let x = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+	let y = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
+	dragEl.style.left = x + 'px';
+	dragEl.style.top = y + 'px';
+  }
+
+  function onEnd(e) {
+	document.removeEventListener('mousemove', onMove);
+	document.removeEventListener('touchmove', onMove);
+	document.removeEventListener('mouseup', onEnd);
+	document.removeEventListener('touchend', onEnd);
+	
+	dragEl.remove(); 
+
+	let endX = e.type.includes('touch') ? e.changedTouches[0].clientX : e.clientX;
+	let endY = e.type.includes('touch') ? e.changedTouches[0].clientY : e.clientY;
+	
+	let ocImg = document.getElementById('oc');
+	let rect = ocImg.getBoundingClientRect();
+
+	if (endX >= rect.left && endX <= rect.right && endY >= rect.top && endY <= rect.bottom) {
+	  handleFeedSuccess(foodEmoji);
+	}
+  }
+
+  document.addEventListener('mousemove', onMove);
+  document.addEventListener('touchmove', onMove, {passive: false});
+  document.addEventListener('mouseup', onEnd);
+  document.addEventListener('touchend', onEnd);
+}
+
+// 处理喂食成功的逻辑
+function handleFeedSuccess(foodEmoji) {
+  let ocImg = document.getElementById('oc');
+  let bubble = document.getElementById('bubble');
+
+  if (isFull) {
+	bubble.innerText = "已经吃饱了呢，剩下的会留给朋友们吃的！";
+	return; 
+  }
+
+  feedCount++;
+  // 👇 每次喂食，把次数存进本地
+  localStorage.setItem('oc_feed_count', feedCount);
+
+  // 1. 换图（笑） + 蹦一下
+  ocImg.src = ocImg.getAttribute('data-smile');
+  ocImg.classList.remove('oc-jump'); 
+  void ocImg.offsetWidth;
+  ocImg.classList.add('oc-jump');    
+
+  // 2. 冒爱心 ❤️🤍
+  spawnLoveHearts(rectCenter(ocImg).x, rectCenter(ocImg).y);
+
+  // 3. 判断是不是吃到了第 4 次
+  if (feedCount <= 3) {
+	bubble.innerText = `谢谢你的${foodEmoji}！好好吃！`;
+  } else {
+	isFull = true; 
+	ocImg.classList.add('oc-shake'); 
+	bubble.innerText = "已经吃饱了呢，剩下的会留给朋友们吃的！";
+	setTimeout(() => { ocImg.classList.remove('oc-shake'); }, 400);
+
+	clearTimeout(resetFeedTimer);
+	resetFeedTimer = setTimeout(() => {
+	  feedCount = 0; 
+	  isFull = false; 
+	  // 👇 倒计时结束后，把次数归零也存进本地
+	  localStorage.setItem('oc_feed_count', 0);
+	  bubble.innerText = "嗯？又有好吃的了吗！"; 
+	}, 10000); 
+  }
+
+  // 4. 3秒后换回原图
+  clearTimeout(smileTimer);
+  smileTimer = setTimeout(() => {
+	ocImg.src = ocImg.getAttribute('data-original');
+  }, 3000);
+}
+// 获取元素中心点坐标
+function rectCenter(el) {
+  let rect = el.getBoundingClientRect();
+  return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+}
+
+// 冒出 ❤️🤍 特效
+function spawnLoveHearts(x, y) {
+  for (let i = 0; i < 2; i++) {
+	let heart = document.createElement('div');
+	heart.innerText = i === 0 ? '❤️' : '🤍';
+	heart.style.position = 'fixed';
+	heart.style.left = (x + (Math.random() - 0.5) * 40) + 'px';
+	heart.style.top = y + 'px';
+	heart.style.fontSize = '24px';
+	heart.style.pointerEvents = 'none';
+	heart.style.zIndex = '999';
+	heart.style.transition = 'all 1s ease-out';
+	document.body.appendChild(heart);
+
+	setTimeout(() => {
+	  heart.style.top = (y - 80) + 'px';
+	  heart.style.opacity = '0';
+	}, 10);
+
+	setTimeout(() => heart.remove(), 1000);
+  }
+}
+// ===== API 设置与便签生成逻辑 =====
+
+// 1. 加载之前保存的设置，如果没有就用默认的中转站
+let apiConfig = JSON.parse(localStorage.getItem('oc_api_config'));
+
+// 👇 新增：如果你发现之前存的旧地址（比如你提到用不了的），就自动清空重置成你代码里的新地址
+if (!apiConfig || apiConfig.url.includes("huihuiyun") || apiConfig.url.includes("siliconflow.cn/v1/chat") && apiConfig.model === "auto（随机路由高级模型）") {
+  apiConfig = {
+	url: "https://api.siliconflow.cn/v1/chat/completions", // 你代码里的最新地址
+	key: "", // 留空，让用户自己填
+	model: "THUDM/GLM-4-9B-0414" // 你代码里的最新模型
+  };
+  // 清理掉浏览器里的旧缓存，再也不干扰了
+  localStorage.removeItem('oc_api_config');
+}
+
+// 打开设置弹窗，并自动填入当前配置
+function openApiSettings() {
+  document.getElementById('apiUrl').value = apiConfig.url;
+  document.getElementById('apiKey').value = apiConfig.key;
+  document.getElementById('apiModel').value = apiConfig.model;
+  document.getElementById('apiPopup').style.display = 'flex';
+}
+
+function closeApiSettings() {
+  document.getElementById('apiPopup').style.display = 'none';
+}
+
+// 保存设置到浏览器
+function saveApiSettings() {
+  apiConfig.url = document.getElementById('apiUrl').value.trim();
+  apiConfig.key = document.getElementById('apiKey').value.trim();
+  apiConfig.model = document.getElementById('apiModel').value.trim();
+  
+  localStorage.setItem('oc_api_config', JSON.stringify(apiConfig));
+  closeApiSettings();
+  alert("设置已保存！");
+}
+
+// 2. 生成便签逻辑
+function generateMemo() {
+  const memoText = document.getElementById('memoText');
+  
+  if (!apiConfig.key) {
+	memoText.innerHTML = "请先点击右上角 🌟<br>填写 API Key 哦~";
+	return;
+  }
+
+  memoText.innerText = "正在给你写便签... 💭";
+
+  // 计算当前时间作为提示词的一部分
+  let hour = new Date().getHours();
+  let timeDesc = hour < 12 ? "早上" : (hour < 18 ? "下午" : "晚上");
+
+  // 请求 AI
+  fetch(apiConfig.url, {
+	method: 'POST',
+	headers: {
+	  'Content-Type': 'application/json',
+	  'Authorization': 'Bearer ' + apiConfig.key
+	},
+	body: JSON.stringify({
+	  model: apiConfig.model,
+	  messages: [
+		{ role: "system", content: "你的设定是：" + (userPersona || DEFAULT_PERSONA) + "。请严格按照这个设定，用简短、热情洋溢、充满活力的一句话夸奖、祝福或慰问用户（15个字以上，禁止出现的字：“哇”和“棒”），适当表达爱意，富有真情实感、不人机，不要带有引号和多余的解释。" },
+		{ role: "user", content:  "请给我一句夸奖、祝福或慰问的话。" }
+	  ],
+	  max_tokens: 200
+	})
+  })
+  .then(response => {
+	if (!response.ok) throw new Error('网络请求失败');
+	return response.json();
+  })
+   .then(data => {
+console.log("看看中转站到底返回了啥：", data); 
+
+// 尝试各种可能的路径去拿文字
+let aiReply = "";
+if (data.choices && data.choices[0] && data.choices[0].message) {
+  aiReply = data.choices[0].message.content;
+} else if (data.choices && data.choices[0] && data.choices[0].text) {
+  aiReply = data.choices[0].text;
+} else if (data.response) {
+  aiReply = data.response;
+}
+
+// 如果拿到了文字
+if (aiReply) {
+  aiReply = aiReply.trim().replace(/['"“”]/g, '');
+  memoText.innerText = aiReply;
+} else {
+  // 如果真没拿到，就显示个提示
+  memoText.innerText = "AI 返回了空内容，可能是模型不支持这个格式。";
+}
+ })
+  .catch(error => {
+	console.error(error);
+	memoText.innerHTML = "生成失败啦<br>检查一下 🌟 设置哦"+ error.message;
+  });
+}
+// ===== 页面初始化：检查日程并让 OC 说话 =====
+function initDailyGreeting() {
+  const bubble = document.getElementById('bubble');
+  const todayDate = new Date();
+  
+  // 1. 算出今天的日期字符串，比如 "2026-10-31"
+  const todayStr = todayDate.getFullYear() + '-' + 
+				   String(todayDate.getMonth() + 1).padStart(2, '0') + '-' + 
+				   String(todayDate.getDate()).padStart(2, '0');
+
+  // 2. 看看今天有没有设置日程
+  if (events[todayStr]) {
+	const memo = events[todayStr];
+	
+	// 3. 检查本地有没有存过“今天生成的对话”
+	let savedChat = localStorage.getItem('oc_daily_chat');
+	let savedDate = localStorage.getItem('oc_daily_chat_date');
+
+	// 如果今天已经生成过了，直接用存好的，不浪费 API
+	if (savedChat && savedDate === todayStr) {
+	  bubble.innerText = savedChat;
+	  return;
+	}
+
+	// 4. 如果今天还没生成过，且填了 API，就去请求 AI
+	if (apiConfig.key) {
+	  bubble.innerText = "今天的你是准备做... 💭";
+	  
+	  fetch(apiConfig.url, {
+		method: 'POST',
+		headers: {
+		  'Content-Type': 'application/json',
+		  'Authorization': 'Bearer ' + apiConfig.key
+		},
+		body: JSON.stringify({
+		  model: apiConfig.model,
+		  messages: [
+			{ role: "system", content: "你的设定是：" + (userPersona || DEFAULT_PERSONA) + "。请严格按照这个设定，根据用户的日程，说一句简短温暖、和该日程相关的话（不超过25个字，多用感叹号和颜文字）。不要带引号。" },
+			{ role: "user", content: "我今天的日程是：[" + memo + "]。请对我说一句话。" }
+		  ],
+		  max_tokens: 100
+		})
+	  })
+	  .then(res => res.json())
+	  .then(data => {
+		let aiReply = "";
+		if (data.choices && data.choices[0] && data.choices[0].message) {
+		  aiReply = data.choices[0].message.content.trim().replace(/['"“”]/g, '');
+		}
+		
+		if (aiReply) {
+		  bubble.innerText = aiReply;
+		  // 把 AI 生成的话存起来，今天就不再变了！
+		  localStorage.setItem('oc_daily_chat', aiReply);
+		  localStorage.setItem('oc_daily_chat_date', todayStr);
+		} else {
+		  // AI 失败兜底
+		  bubble.innerText = "今天是【" + memo + "】哦，别忘了！";
+		}
+	  })
+	  .catch(() => {
+		// 网络失败兜底
+		bubble.innerText = "今天是【" + memo + "】哦，别忘了！";
+	  });
+	} else {
+	  // 没填 API 的兜底
+	  bubble.innerText = "今天是【" + memo + "】哦，别忘了！";
+	}
+  } else {
+	// 今天没有日程，走原来的日常问候
+	bubble.innerText = "今天过得怎么样^ ^？";
+  }
+}
+
+// 页面加载完毕后执行一次
+window.addEventListener('load', initDailyGreeting);
+
+	// ===== OC 自定义设置功能 =====
+	localStorage.removeItem('oc_custom_normal'); // 👈 清理坏掉的数据
+	localStorage.removeItem('oc_custom_smile');  
+	let pressTimer = null;
+	let savedNormalImg = localStorage.getItem('oc_custom_normal') || ""; 
+let savedSmileImg = localStorage.getItem('oc_custom_smile') || "";
+
+// 👇 新增：写死在代码里的隐藏出厂设定
+const DEFAULT_PERSONA = "充满活力、阳光的医生，说话总是充满元气，喜欢用感叹号和颜文字，经常鼓励朋友，像一个小太阳！";
+
+// 👇 修改：这个变量只读取用户自己填的，如果没填就是空字符串 ""
+let userPersona = localStorage.getItem('oc_custom_persona') || "";
+
+	// 1. 长按触发逻辑
+	const ocImage = document.getElementById('oc');
+	const ocPopup = document.getElementById('ocPopup');
+
+	// 按下开始计时
+	ocImage.addEventListener('mousedown', startPress);
+	ocImage.addEventListener('touchstart', startPress, {passive: true});
+
+	// 松开或划走取消计时
+	ocImage.addEventListener('mouseup', cancelPress);
+	ocImage.addEventListener('mouseleave', cancelPress);
+	ocImage.addEventListener('touchend', cancelPress);
+	ocImage.addEventListener('touchmove', cancelPress, {passive: true});
+
+	function startPress(e) {
+  // 👇 新增：如果摸到的是输入框，或者点到了自定义设置里的东西，直接退出，不触发长按
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.closest('#ocPopup')) {
+	return;
+  }
+  
+  pressTimer = setTimeout(() => {
+	// 👇 把长按时间从 950 毫秒改成 1200 毫秒（1.2秒），防止双击误触
+	openOcSettings();
+  }, 950); 
+}
+
+	function cancelPress() {
+	  if (pressTimer) {
+		clearTimeout(pressTimer);
+		pressTimer = null;
+	  }
+	}
+
+	// 2. 打开设置弹窗，读取当前值
+	function openOcSettings() {
+	  document.getElementById('ocPersona').value = userPersona; // 👈 改成 userPersona，如果没填过，框里就是空的
+	  ocPopup.style.display = 'flex';
+	}
+
+	// 3. 保存设置并转换图片
+	function saveOcSettings() {
+	  const fileNormal = document.getElementById('uploadNormal').files[0];
+	  const fileSmile = document.getElementById('uploadSmile').files[0];
+	  const personaText = document.getElementById('ocPersona').value.trim();
+
+	  // 保存人设
+ if (personaText) {
+localStorage.setItem('oc_custom_persona', personaText);
+userPersona = personaText;
+ }
+
+ // 👇 新增：如果用户没选图，直接清空之前存坏的图
+ if (!fileNormal) localStorage.removeItem('oc_custom_normal');
+ if (!fileSmile) localStorage.removeItem('oc_custom_smile');
+
+	  // 定义一个读取图片并转 Base64 的工具函数
+	  function readImage(file, callback) {
+		if (!file) return callback(null);
+		const reader = new FileReader();
+		reader.onload = function(e) {
+		  callback(e.target.result);
+		};
+		reader.readAsDataURL(file);
+	  }
+
+	  // 处理常态图片
+	  readImage(fileNormal, function(normalData) {
+		if (normalData) {
+		  localStorage.setItem('oc_custom_normal', normalData);
+		  savedNormalImg = normalData;
+		  document.getElementById('oc').src = normalData;
+		  document.getElementById('oc').setAttribute('data-original', normalData);
+		}
+		
+		// 处理开心图片
+		readImage(fileSmile, function(smileData) {
+		  if (smileData) {
+			localStorage.setItem('oc_custom_smile', smileData);
+			savedSmileImg = smileData;
+			document.getElementById('oc').setAttribute('data-smile', smileData);
+		  }
+		  
+		  ocPopup.style.display = 'none';
+		  alert("OC 设定保存成功！");
+		});
+	  });
+	}
+
+	// 4. 页面加载时，如果有自定义图片，替换掉默认的
+window.addEventListener('load', function() {
+  let ocImg = document.getElementById('oc');
+  // 确保图片数据有效才替换，否则保留 HTML 原本的链接
+  if (savedNormalImg && savedNormalImg.length > 100 && savedNormalImg.startsWith('data:image')) {
+	ocImg.src = savedNormalImg;
+	ocImg.setAttribute('data-original', savedNormalImg);
+  }
+  if (savedSmileImg && savedSmileImg.length > 100 && savedSmileImg.startsWith('data:image')) {
+	ocImg.setAttribute('data-smile', savedSmileImg);
+  } else {
+	// 👇 如果没存过笑脸图，强制把 HTML 里自带的笑脸图写进去，防止丢失
+	ocImg.setAttribute('data-smile', 'https://pic1.imgdb.cn/i/034m6GIN7pda7jRWPGXRzj.png');
+  }
+  // 👇 预加载开心图，喂食时不会闪
+let smileImgPreload = new Image();
+smileImgPreload.src = document.getElementById('oc').getAttribute('data-smile');
+});
+// ===== 测试 API 连接 =====
+function testApiConnection() {
+  const testResult = document.getElementById('testResult');
+  const url = document.getElementById('apiUrl').value.trim();
+  const key = document.getElementById('apiKey').value.trim();
+  const model = document.getElementById('apiModel').value.trim();
+
+  if (!url || !key || !model) {
+	testResult.style.color = "red";
+	testResult.innerText = "❌ 得先把地址、Key 和模型都填完呢";
+	return;
+  }
+
+  testResult.style.color = "#666";
+  testResult.innerText = "⏳ 正在测试...";
+
+  fetch(url, {
+	method: 'POST',
+	headers: {
+	  'Content-Type': 'application/json',
+	  'Authorization': 'Bearer ' + key
+	},
+	body: JSON.stringify({
+	  model: model,
+	  messages: [{ role: "user", content: "hi" }],
+	  max_tokens: 5
+	})
+  })
+  .then(response => {
+	if (!response.ok) {
+	  throw new Error("HTTP 状态码: " + response.status);
+	}
+	return response.json();
+  })
+  .then(data => {
+	if (data.choices && data.choices.length > 0) {
+	  testResult.style.color = "green";
+	  testResult.innerText = "✅ 连接成功！";
+	} else {
+	  testResult.style.color = "orange";
+	  testResult.innerText = "⚠️ 连上了，但返回格式不对，可能模型名字填错了。";
+	}
+  })
+  .catch(error => {
+	testResult.style.color = "red";
+	testResult.innerText = "❌ 失败原因：" + error.message + "\n(如果是 TypeError: Failed to fetch，可能是网络不通或跨域限制)";
+  });
+}
+
+// ===== 生日彩带与弹窗逻辑 =====
+function initBirthdayPopup() {
+  const today = new Date();
+  const month = today.getMonth() + 1;  // 12月是 12
+  const date = today.getDate();
+
+  // 👇 生日：12月6日。测试时更改随意
+  if (month === 12 && date === 6) {
+	document.getElementById('birthdayPopup').style.display = 'flex';
+	startConfetti();
+
+	// 点一下关闭
+	document.getElementById('birthdayPopup').addEventListener('click', closeBirthdayPopup, { once: true });
+  }
+}
+
+// 关闭生日弹窗
+function closeBirthdayPopup() {
+  document.getElementById('birthdayPopup').style.display = 'none';
+  document.getElementById('confetti-container').innerHTML = '';
+}
+
+// 制造彩带和爱心掉落特效
+function startConfetti() {
+  const container = document.getElementById('confetti-container');
+  const emojis = ['🎉', '🎊', '💖', '🌙', '🎈', '✨'];
+  
+  // 每 150 毫秒生成一个掉落的 emoji
+  const confettiInterval = setInterval(() => {
+	// 如果弹窗关闭了，就停止生成
+	if (document.getElementById('birthdayPopup').style.display === 'none') {
+	  clearInterval(confettiInterval);
+	  return;
+	}
+
+	const el = document.createElement('div');
+	el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+	el.style.position = 'absolute';
+	el.style.left = Math.random() * 100 + 'vw';
+	el.style.top = '-50px';
+	el.style.fontSize = (Math.random() * 20 + 20) + 'px';
+	el.style.opacity = Math.random() * 0.5 + 0.5;
+	
+	// 随机水平飘动距离
+	const sway = (Math.random() - 0.5) * 100;
+	const duration = Math.random() * 2 + 2; // 2到4秒落地
+	
+	el.style.transition = `transform ${duration}s linear, opacity ${duration}s linear`;
+	container.appendChild(el);
+
+	// 开始动画
+	setTimeout(() => {
+	  el.style.transform = `translate(${sway}px, 110vh) rotate(${Math.random()*360}deg)`;
+	  el.style.opacity = '0';
+	}, 10);
+
+	// 结束后销毁元素
+	setTimeout(() => el.remove(), duration * 1000);
+  }, 150);
+}
+
+// 页面加载时检查要不要过生日
+window.addEventListener('load', initBirthdayPopup);
+// 👆 生日逻辑代码结束 👆
+
+  </script>
+ 
+</body></html>
