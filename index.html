@@ -56,7 +56,7 @@
   
   background: #FFFDE7; 
   color: #FF8C00;  
-  font-size: 15px; /* 稍微放大了一点点 */
+  font-size: 15px; /* 稍微放大了一点点 */ 
   line-height: 1.5;
   text-align: center;
   padding: 15px;
@@ -582,7 +582,7 @@
   <div id="confetti-container" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; overflow:hidden;"></div>
   <div style="font-size: 100px; animation: cakeFloat 2s ease-in-out infinite; z-index: 10001; text-shadow: 0 10px 20px rgba(0,0,0,0.1);">🎂</div>
 <h2 style="color: #FF69B4; text-align:center; padding:0 20px;">
-	生日快乐！✨<br><span style="font-size: 16px; color: #FF8C00;">今天也要超级无敌开心哦！</span>
+	生日快乐！✨<br><span style="font-size: 16px; color: #FF8C00;">愿所遇皆温柔，平安顺遂♡所有滚烫的心愿，都开出漂亮的花</span>
   </h2>
   
   <!-- 👇 换成一个淡出的提示文字 -->
@@ -1107,13 +1107,22 @@ function generateMemo() {
 	  'Authorization': 'Bearer ' + apiConfig.key
 	},
 	body: JSON.stringify({
-	  model: apiConfig.model,
-	  messages: [
-		{ role: "system", content: "你的设定是：" + (userPersona || DEFAULT_PERSONA) + "。请严格按照这个设定，用简短、热情洋溢、充满活力的一句话夸奖、祝福或慰问用户（15个字以上，禁止出现的字：“哇”和“棒”），适当表达爱意，富有真情实感、不人机，不要带有引号和多余的解释。" },
-		{ role: "user", content:  "请给我一句夸奖、祝福或慰问的话。" }
-	  ],
-	  max_tokens: 200
-	})
+  model: apiConfig.model,
+  messages: [
+	// 👇 新增：在请求里判断是不是生日，给 AI 塞一句悄悄话
+	(() => {
+	  const today = new Date();
+	  let isBirthday = (today.getMonth() + 1 === 12 && today.getDate() === 6);
+	  let sysPrompt = "你的设定是：" + (userPersona || DEFAULT_PERSONA) + "。请严格按照这个设定，用简短、热情洋溢、充满活力的一句话夸奖、祝福或慰问用户（15个字以上，禁止出现的字：“哇”和“棒”），适当表达爱意，富有真情实感、不人机，不要带有引号和多余的解释。";
+	  if (isBirthday) {
+		sysPrompt = "你的设定是：" + (userPersona || DEFAULT_PERSONA) + "。今天是主人的生日！请严格按照这个设定，用简短、热情洋溢、充满活力的一句话送上生日祝福（可以提到蛋糕、许愿、蜡烛或新的一岁），适当表达爱意，富有真情实感、不人机，不要带有引号和多余的解释。";
+	  }
+	  return { role: "system", content: sysPrompt };
+	})(),
+	{ role: "user", content:  "请给我一句夸奖、祝福或慰问的话。" }
+  ],
+  max_tokens: 200
+})
   })
   .then(response => {
 	if (!response.ok) throw new Error('网络请求失败');
@@ -1171,7 +1180,10 @@ function initDailyGreeting() {
 	}
 
 	// 4. 如果今天还没生成过，且填了 API，就去请求 AI
-	if (apiConfig.key) {
+	// 👇 12月6日专属生日固定祝福（不调API）
+  if (todayDate.getMonth() + 1 === 12 && todayDate.getDate() === 6) {
+  bubble.innerText = "愿你尽兴生活，自在发光，一年将尽，祝你生日快乐☺️";
+  } else if (apiConfig.key) {
 	  bubble.innerText = "今天的你是准备做... 💭";
 	  
 	  fetch(apiConfig.url, {
@@ -1224,8 +1236,6 @@ function initDailyGreeting() {
 window.addEventListener('load', initDailyGreeting);
 
 	// ===== OC 自定义设置功能 =====
-	localStorage.removeItem('oc_custom_normal'); // 👈 清理坏掉的数据
-	localStorage.removeItem('oc_custom_smile');  
 	let pressTimer = null;
 	let savedNormalImg = localStorage.getItem('oc_custom_normal') || ""; 
 let savedSmileImg = localStorage.getItem('oc_custom_smile') || "";
